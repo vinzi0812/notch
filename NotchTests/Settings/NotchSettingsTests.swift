@@ -21,6 +21,15 @@ struct NotchSettingsTests {
         #expect(settings().hapticFeedbackEnabled == false)
     }
 
+    @Test func theChargingGlowIsOnUntilTurnedOffAndResetTurnsItBackOn() {
+        let settings = settings()
+        #expect(settings.showsChargingGlow)
+        settings.showsChargingGlow = false
+        #expect(!settings.showsChargingGlow)
+        settings.resetBehavior()
+        #expect(settings.showsChargingGlow)
+    }
+
     @Test func theTerminalIsOffUntilTurnedOn() {
         let settings = settings()
         #expect(!settings.isVisible(.terminal))

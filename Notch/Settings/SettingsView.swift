@@ -469,6 +469,18 @@ struct BehaviorSettings: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section {
+                Toggle("Charging glow", isOn: $settings.showsChargingGlow)
+                    .disabled(!settings.isVisible(.battery))
+                LabeledContent("See how it looks") {
+                    Button("Preview") { settings.onPreviewChargingGlow?() }
+                }
+                .disabled(!settings.isVisible(.battery) || !settings.showsChargingGlow)
+            } footer: {
+                Text("When you connect the charger, a light runs along the edge of the screen into the notch. It's skipped with Reduce Motion on.")
+                    .foregroundStyle(.secondary)
+            }
+
             ResetSection { settings.resetBehavior() }
         }
     }

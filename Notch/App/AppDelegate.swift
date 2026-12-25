@@ -28,6 +28,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var dragPasteboardChangeCount = NSPasteboard(name: .drag).changeCount
     private let notifications = NotificationService()
     private var isTrackingSwipeGesture = false
+    private let chargingGlow = ChargingGlow()
+    private var chargingPopUp: Task<Void, Never>?
 
     override init() {
         // Before the settings load, so they load what the sandboxed version saved.
@@ -71,9 +73,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             viewModel?.showActivity(from: timer)
         }
 
-        viewModel.battery.onPluggedIn = { [weak viewModel] in
-            guard let viewModel else { return }
-            viewModel.showActivity(from: viewModel.battery)
+        viewModel.battery.onPluggedIn = { [weak self] in
+            self?.announceCharger()
+        }
+        settings.onPreviewChargingGlow = { [weak self] in
+            self?.announceCharger(isPreview: true)
         }
 
         viewModel.onOpenSettings = { [weak self] in
@@ -155,6 +159,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         
     }
     
+    /// Runs the light along the screen's edge, then shows the charging pop-up as it reaches the notch.
+    /// Without the light (turned off, or Reduce Motion is on), the pop-up shows right away.
+    private func announceCharger(isPreview: Bool = false) {
+        guard let viewModel else { return }
+        chargingPopUp?.cancel()
+        guard settings.isVisible(.battery), settings.showsChargingGlow,
+              !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else {
+            viewModel.showActivity(from: viewModel.battery)
+            return
+        }
+        let speed = settings.animationSpeed.multiplier
+        chargingGlow.play(screenFrame: viewModel.geometry.screenFrame, notchRect: viewModel.geometry.notchRect, speed: speed)
+        chargingPopUp = Task { [weak viewModel] in
+            try? await Task.sleep(for: .seconds(ChargingGlow.travelTime / speed))
+            // Pulled out again on the way: nothing to announce.
+            guard !Task.isCancelled, let viewModel, isPreview || viewModel.battery.status?.isPluggedIn == true else { return }
+            viewModel.showActivity(from: viewModel.battery)
+        }
+    }
+
     /// Starts or stops the parts of hidden features that do work in the background.
     private func applyFeatureSettings() {
         guard let viewModel else { return }

@@ -61,6 +61,10 @@ final class NotchSettings {
     var showsSettingsButton: Bool {
         didSet { save(showsSettingsButton, Keys.showsSettingsButton) }
     }
+    /// Whether a light runs along the screen's edge to the notch when the charger is connected.
+    var showsChargingGlow: Bool {
+        didSet { save(showsChargingGlow, Keys.showsChargingGlow) }
+    }
     /// Features whose pop-up the user turned off. Stored as the exceptions, so a feature that gains
     /// a pop-up in a later version starts with it on.
     private(set) var mutedPopUps: Set<NotchFeature>
@@ -114,6 +118,9 @@ final class NotchSettings {
     /// Called after any change to which features are shown or their order.
     @ObservationIgnored var onFeaturesChanged: (() -> Void)?
 
+    /// Plays the charging glow once, for the Preview button in Settings.
+    @ObservationIgnored var onPreviewChargingGlow: (() -> Void)?
+
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -132,6 +139,7 @@ final class NotchSettings {
         swipeNavigationEnabled = defaults.object(forKey: Keys.swipeNavigationEnabled) as? Bool ?? true
         hapticFeedbackEnabled = defaults.object(forKey: Keys.hapticFeedbackEnabled) as? Bool ?? false
         showsSettingsButton = defaults.object(forKey: Keys.showsSettingsButton) as? Bool ?? true
+        showsChargingGlow = defaults.object(forKey: Keys.showsChargingGlow) as? Bool ?? true
         mutedPopUps = Set(Self.features(forKey: Keys.mutedPopUps, in: defaults))
         homeLayout = defaults.data(forKey: Keys.homeLayout).flatMap { try? JSONDecoder().decode(HomeLayout.self, from: $0) } ?? .default
         timerLength = (defaults.object(forKey: Keys.timerLength) as? Double)?.clamped(to: TimerState.durationRange) ?? Self.defaultTimerLength
@@ -233,6 +241,7 @@ final class NotchSettings {
         animationSpeed = .standard
         swipeNavigationEnabled = true
         hapticFeedbackEnabled = false
+        showsChargingGlow = true
         mutedPopUps = []
         save([String](), Keys.mutedPopUps)
     }
@@ -283,6 +292,7 @@ final class NotchSettings {
         static let swipeNavigationEnabled = "settings.swipeNavigationEnabled"
         static let hapticFeedbackEnabled = "settings.hapticFeedbackEnabled"
         static let showsSettingsButton = "settings.showsSettingsButton"
+        static let showsChargingGlow = "settings.showsChargingGlow"
         static let mutedPopUps = "settings.mutedPopUps"
         static let homeLayout = "settings.homeLayout"
         static let timerLength = "settings.timerLength"
