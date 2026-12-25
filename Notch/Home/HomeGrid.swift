@@ -15,7 +15,6 @@ struct HomeGrid: View {
                 width: (proxy.size.width - Self.spacing * CGFloat(columns - 1)) / CGFloat(columns),
                 height: (proxy.size.height - Self.spacing * CGFloat(HomeLayout.rows - 1)) / CGFloat(HomeLayout.rows)
             )
-            GlassGroup(spacing: Self.spacing / 2) {
             ZStack(alignment: .topLeading) {
                 ForEach(placed, id: \.widget.id) { placement in
                     WidgetCard {
@@ -32,14 +31,13 @@ struct HomeGrid: View {
                     .transition(.scale(scale: 0.85).combined(with: .opacity))
                 }
             }
-            }
         }
         .animation(.spring(duration: 0.5, bounce: 0.25), value: placed)
         .animation(.spring(duration: 0.5, bounce: 0.25), value: columns)
     }
 }
 
-/// The glass tile every widget sits on.
+/// The tile every widget sits on.
 struct WidgetCard<Content: View>: View {
     @ViewBuilder let content: Content
 

@@ -42,7 +42,7 @@ Notch lives in the space around your camera. At rest it's just the notch, with a
 
 **Yours to shape**
 - Choose which features appear, the order of their tabs, the notch's width, corners and accent color, hover delay, animation speed, swipe navigation, haptic feedback, and which pop-ups show.
-- Liquid Glass on macOS 26 and later, Reduce Motion support, and it works on displays without a notch too.
+- Reduce Motion support, and it works on displays without a notch too.
 
 ## Screenshots
 
@@ -116,7 +116,7 @@ Everything stays on your Mac. Notch has no accounts, no analytics and no network
 
 ## Requirements
 
-- macOS 14 Sonoma or later. Liquid Glass appears on macOS 26 and later; earlier versions get the same design with flat, translucent controls.
+- macOS 14 Sonoma or later.
 - Any Mac — MacBooks with a notch get the full experience; other displays get a floating notch at the top of the screen.
 - Developed and tested on macOS 27; on earlier versions, features that rely on private macOS behavior (Now Playing, brightness, temperatures, AirPods batteries) are the most likely to differ.
 

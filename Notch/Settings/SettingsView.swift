@@ -713,11 +713,11 @@ private struct AccentSwatch: View {
 
     var body: some View {
         Button(action: select) {
-            // A drop of tinted glass, like the accent picker in System Settings.
+            // A drop of the accent color, like the accent picker in System Settings.
             Circle()
                 .fill(.clear)
                 .frame(width: 20, height: 20)
-                .glassTinted(accent.color, in: Circle(), interactive: true)
+                .glassTinted(accent.color, in: Circle())
                 .overlay {
                     if isSelected {
                         Circle().fill(.white).frame(width: 7, height: 7)

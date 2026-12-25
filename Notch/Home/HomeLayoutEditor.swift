@@ -45,14 +45,10 @@ struct HomeLayoutEditor<Tile: View>: View {
                 width: (proxy.size.width - spacing * CGFloat(columns - 1)) / CGFloat(columns),
                 height: (proxy.size.height - spacing * CGFloat(HomeLayout.rows - 1)) / CGFloat(HomeLayout.rows)
             )
-            // One container, so cards blend as they pass each other while dragging. Its spacing is below
-            // the gap between cards, so they never merge at rest.
-            GlassGroup(spacing: spacing / 2) {
-                ZStack(alignment: .topLeading) {
-                    emptyCells(cell: cell, placed: arrangement.placed)
-                    ForEach(arrangement.placed, id: \.widget.id) { placement in
-                        card(for: placement, cell: cell)
-                    }
+            ZStack(alignment: .topLeading) {
+                emptyCells(cell: cell, placed: arrangement.placed)
+                ForEach(arrangement.placed, id: \.widget.id) { placement in
+                    card(for: placement, cell: cell)
                 }
             }
             .coordinateSpace(.named(Self.space))
