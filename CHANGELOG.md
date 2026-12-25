@@ -2,6 +2,11 @@
 
 All notable changes to Notch. Versions follow [Semantic Versioning](https://semver.org): new features bump the minor version, fixes bump the patch version.
 
+## 1.4.1 — 2026-12-26
+
+### Fixed
+- The app is signed with a new certificate. The one used for 1.4.0 was revoked, so macOS refuses to open that version. Nothing else has changed.
+
 ## 1.4.0 — 2026-10-04
 
 ### Added
