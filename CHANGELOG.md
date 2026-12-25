@@ -6,6 +6,7 @@ All notable changes to Notch. Versions follow [Semantic Versioning](https://semv
 
 ### Added
 - **Terminal tab** (off by default; turn it on in Settings → Features): your login shell inside the notch, drawn with xterm.js. Click inside to type; the shell keeps running across tab switches, with buttons to copy the selection, clear the screen and restart the shell, and a font size in Settings → Terminal. Commands run with Notch's permissions.
+- **Charging glow:** when you connect the charger, a green light runs from the screen's bottom left corner, up the edge and along the top, into the notch, which then shows the charging pop-up. Turn it off or preview it in Settings → Behavior; it's skipped with Reduce Motion on.
 
 ### Changed
 - The notch no longer uses Liquid Glass. macOS drew it in two looks, bright while Notch was the active app and flat otherwise, so cards and buttons changed appearance from one moment to the next. They're now the same flat, translucent surfaces all the time, on every macOS version.

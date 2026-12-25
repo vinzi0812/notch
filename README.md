@@ -25,6 +25,7 @@ Notch lives in the space around your camera. At rest it's just the notch, with a
 - **Now Playing** from any app — Music, Spotify, browsers, web apps — with controls, a progress bar you can drag to seek, and a switcher when several apps are playing.
 - **Volume & brightness** in the notch, replacing macOS's indicator.
 - **Devices**: an AirPods-style pop-up when Bluetooth devices connect, with left, right and case batteries.
+- **A charging glow:** connect the charger and a green light runs from the bottom left corner, along the edge of the screen, into the notch. Turn it off or preview it in Settings → Behavior.
 - **Pop-ups** for plugging in the charger, a finished timer, a starting meeting and a new track.
 
 **Home**
