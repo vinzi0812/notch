@@ -10,6 +10,11 @@ All notable changes to Notch. Versions follow [Semantic Versioning](https://semv
 ### Changed
 - The notch no longer uses Liquid Glass. macOS drew it in two looks, bright while Notch was the active app and flat otherwise, so cards and buttons changed appearance from one moment to the next. They're now the same flat, translucent surfaces all the time, on every macOS version.
 
+## 1.4.1 — 2026-12-26
+
+### Fixed
+- The app is signed with a new certificate. The one used for 1.4.0 was revoked, so macOS refuses to open that version. Nothing else has changed.
+
 ## 1.4.0 — 2026-10-04
 
 ### Added
