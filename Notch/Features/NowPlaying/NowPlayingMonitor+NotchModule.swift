@@ -158,7 +158,7 @@ private struct PlayerSwitcher: View {
             }
         }
         .background {
-            // One glass square behind the icons that slides to whichever app is shown.
+            // One square behind the icons that slides to whichever app is shown.
             RoundedRectangle(cornerRadius: 7, style: .continuous)
                 .fill(.clear)
                 .glassSurface(in: .rect(cornerRadius: 7, style: .continuous), fallbackOpacity: 0.2)

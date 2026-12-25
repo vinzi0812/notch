@@ -1,63 +1,38 @@
 import SwiftUI
 
-/// Liquid Glass where macOS has it (26 and later), and the flat translucent look from before it on
-/// older systems. Every use of glass goes through here, so availability is handled in one place.
+/// The notch's translucent surfaces: controls, widget cards and selection pills, all in one place.
 ///
-/// Emphasized controls (Done, Join, a chosen chip) use a solid fill instead: glass takes its color
-/// from what's behind it, and behind the notch is black, so a tint barely shows and text on it fades.
+/// These used to be Liquid Glass on macOS 26 and later. It was removed from the notch because macOS
+/// draws glass in two looks, a bright one while the app is active and a flat one while it isn't,
+/// and the notch is a non-activating panel: it was almost always flat, then lit up whenever
+/// something made Notch the active app. Neither SwiftUI's `appearsActive` nor the window reporting
+/// itself key changes that, so the notch draws the same flat surfaces on every macOS version.
+///
+/// Emphasized controls (Done, Join, a chosen chip) use a solid fill rather than these.
 extension View {
-    /// A neutral control: dark glass with a soft rim over the notch; `interactive` responds to presses.
-    @ViewBuilder
-    func glassControl<S: Shape>(in shape: S, interactive: Bool = true) -> some View {
-        if #available(macOS 26, *) {
-            glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
-        } else {
-            background(.white.opacity(0.15), in: shape)
-        }
+    /// A neutral control, such as a round button.
+    func glassControl<S: Shape>(in shape: S) -> some View {
+        background(.white.opacity(0.15), in: shape)
     }
 
     /// A surface: widget cards, the selection pills.
-    @ViewBuilder
     func glassSurface<S: Shape>(in shape: S, fallbackOpacity: Double = 0.07) -> some View {
-        if #available(macOS 26, *) {
-            glassEffect(.regular, in: shape)
-        } else {
-            background(.white.opacity(fallbackOpacity), in: shape)
-        }
+        background(.white.opacity(fallbackOpacity), in: shape)
     }
 
-    /// Tinted glass (the accent swatches, the smoked notch on screens without one), or the tint
-    /// itself as a plain fill.
-    @ViewBuilder
-    func glassTinted<S: Shape>(_ tint: Color, in shape: S, interactive: Bool = false) -> some View {
-        if #available(macOS 26, *) {
-            glassEffect(interactive ? .regular.tint(tint).interactive() : .regular.tint(tint), in: shape)
-        } else {
-            background(tint, in: shape)
-        }
+    /// A tinted surface: the accent swatches, the smoked notch on screens without one.
+    func glassTinted<S: Shape>(_ tint: Color, in shape: S) -> some View {
+        background(tint, in: shape)
     }
 
-    /// A glass button style for Settings, or the standard bordered one.
+    /// A glass button style for the Settings window, or the standard bordered one before macOS 26.
+    /// Settings is an ordinary window that's active while you use it, so glass is steady there.
     @ViewBuilder
     func glassButtonStyle() -> some View {
         if #available(macOS 26, *) {
             buttonStyle(.glass)
         } else {
             buttonStyle(.bordered)
-        }
-    }
-}
-
-/// Groups glass shapes so they blend as they pass each other; just the content before macOS 26.
-struct GlassGroup<Content: View>: View {
-    var spacing: CGFloat? = nil
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        if #available(macOS 26, *) {
-            GlassEffectContainer(spacing: spacing) { content }
-        } else {
-            content
         }
     }
 }

@@ -85,7 +85,7 @@ struct TimerPage: View {
                         .padding(.horizontal, 9)
                         .padding(.vertical, 5)
                         .background {
-                            // The chosen length is solid accent; the others are glass.
+                            // The chosen length is solid accent; the others are translucent.
                             if isCurrent { Capsule().fill(accent) }
                         }
                         .glassControl(in: Capsule())

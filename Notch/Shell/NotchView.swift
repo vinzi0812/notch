@@ -6,7 +6,7 @@ struct NotchView: View {
     let viewModel: NotchViewModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Lets the glass pill find the selected tab.
+    /// Lets the pill find the selected tab.
     @Namespace private var tabGlass
 
     private var geometry: NotchGeometry { viewModel.geometry }
@@ -37,7 +37,7 @@ struct NotchView: View {
     }
 
     /// Solid black over a hardware notch, so it blends into the camera housing. On a screen without
-    /// one there's nothing to hide, so the notch is smoked Liquid Glass: tinted dark enough that its
+    /// one there's nothing to hide, so the notch is smoked: tinted dark enough that its
     /// white content stays readable over any menu bar or wallpaper.
     @ViewBuilder
     private var notchSurface: some View {
@@ -156,7 +156,7 @@ struct NotchView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .glassControl(in: Capsule(), interactive: false)
+        .glassControl(in: Capsule())
         .padding(.horizontal, 40)
         .padding(.bottom, 10)
     }
@@ -246,7 +246,7 @@ struct NotchView: View {
         viewModel.tabModules.filter { $0.tab?.style == style }
     }
 
-    /// Marks where the selected tab is; the glass pill behind the bar follows it.
+    /// Marks where the selected tab is; the pill behind the bar follows it.
     @ViewBuilder
     private func selectionPill(_ selected: Bool) -> some View {
         if selected {
@@ -254,8 +254,7 @@ struct NotchView: View {
         }
     }
 
-    /// One glass pill behind the whole bar that slides to the selected tab. Behind, not around: glass
-    /// drawn in a container sits above sibling views, which hid the tab's label.
+    /// One pill behind the whole bar that slides to the selected tab.
     @ViewBuilder
     private var tabPill: some View {
         if viewModel.selectedTabModule?.tab?.style != .page {

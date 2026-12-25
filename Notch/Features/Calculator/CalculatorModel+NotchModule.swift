@@ -139,7 +139,7 @@ struct CalculatorKeypad: View {
                 .foregroundStyle(isEquals ? .black : isOperator ? accent : .white)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background {
-                    // = is the one solid key: tinted glass loses its color over the black notch.
+                    // = is the one solid key, in the accent color.
                     if isEquals { Capsule().fill(accent) }
                 }
                 .glassControl(in: Capsule())
